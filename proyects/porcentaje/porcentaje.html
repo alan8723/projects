@@ -1,67 +1,134 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <link rel="icon" href="imagenes/logoW.jpg">
     <meta charset="utf-8">
-    <title>Calcula tu porcentaje</title>
-    <link href="https://fonts.googleapis.com/css?family=Arimo|Merriweather" rel="stylesheet">
-    <link rel="stylesheet" href="porcentaje.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calcula tu porcentaje</title>
+    <link rel="icon" href="imagenes/logoW.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="porcentaje.css">
 </head>
+
 <body>
-    <header>
-        <div class="title">
-            <h1>Calcula tu <strong>porcentaje</strong><br /> y has <br /> <strong>Aumentos y Descuentos</strong></h1>
-        </div>
-        <div class="imageContain">
-            <img src="imagenes/Calculadora .jpg" height="150" width="600" alt="imagen titulo">          
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="title">
+                <span class="badge-top">Herramienta Web &middot; JavaScript</span>
+                <h1>Calcula tu <strong>porcentaje</strong><br>y haz <strong>Aumentos y Descuentos</strong></h1>
+                <p class="subtitle">Cálculos rápidos, claros y al instante sin complicaciones.</p>
+            </div>
+            <div class="imageContain">
+                <img src="imagenes/Calculadora .jpg" alt="Calculadora de porcentajes">
+            </div>
         </div>
     </header>
 
-    <section class="form">
-        <div class="container">
-            <div class="Ejemplo">
-                <h3>Ejemplo:
-                </h3>
-                <h5>valor = 1000<br />porcentaje = 25 <br /> valor final: con aumento 1250/ con descuento 750 <br />
-                    el descuento/aumento es = 250  
-                </h5>
-            </div>
-            <div>
-                <h3><strong>ingrese los datos:</strong></h3>
-                <label for="valor">ingrese el valor:</label><br />
-                <input type="text" id="valor"  placeholder="valor" class="cajita" ><br />
-                <h1></h1>
-                <label for="porcentaje">ingrese el porcentaje:</label><br/>
-                <input type="text" class="cajita" id="porcentaje"  placeholder="porcentaje" >%<br />
-            
-                <h3><strong>Seleccione aumento o descuento:</strong></h3>
-                <input type="button" value="Aumento" id="aumento">
-                <input type="button" value="Descuento" id="descuento"> <br />
+    <main class="main-wrapper">
+        <!-- SECCIÓN PRINCIPAL: AUMENTOS Y DESCUENTOS -->
+        <section class="card main-card">
+            <aside class="Ejemplo">
+                <span class="section-pill">Guía rápida</span>
+                <h3>Ejemplo</h3>
+                <div class="example-box">
+                    <p><span>Valor base</span> <strong>1000</strong></p>
+                    <p><span>Porcentaje</span> <strong>25%</strong></p>
+                    <hr>
+                    <p><span>Con aumento</span> <strong class="text-success">1250</strong></p>
+                    <p><span>Con descuento</span> <strong class="text-danger">750</strong></p>
+                    <p><span>Diferencia</span> <strong class="text-accent">250</strong></p>
+                </div>
+            </aside>
 
-                <h3><strong>Resultado:</strong></h3>
-                <p>el valor final:</p>
-                <input type= "text" class="cajitaR" readonly  placeholder="Resultado" id="resultado"><br />
-                <p>lo descontado/aumentado:</p>
-                <input type= "text" class="cajitaR" readonly  placeholder="Resultado2" id="resultado2"><br />
+            <div class="calc-panel">
+                <div class="panel-header">
+                    <span class="section-indicator" aria-hidden="true"></span>
+                    <h2>Ingrese los datos</h2>
+                </div>
+
+                <div class="inputs-grid">
+                    <div class="field-group">
+                        <label for="valor">Valor</label>
+                        <input type="text" id="valor" placeholder="Ej: 1000" class="cajita">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="porcentaje">Porcentaje</label>
+                        <div class="input-with-suffix">
+                            <input type="text" class="cajita" id="porcentaje" placeholder="Ej: 25">
+                            <span class="suffix">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-block">
+                    <span class="label-small">Seleccione aumento o descuento:</span>
+                    <div class="btn-group">
+                        <input type="button" value="Aumento (+)" id="aumento" class="btn btn-primary">
+                        <input type="button" value="Descuento (-)" id="descuento" class="btn btn-secondary">
+                    </div>
+                </div>
+
+                <div class="results-block">
+                    <div class="panel-header">
+                        <span class="section-indicator" aria-hidden="true"></span>
+                        <h2>Resultado</h2>
+                    </div>
+
+                    <div class="results-grid">
+                        <div class="field-group">
+                            <label for="resultado">Valor final</label>
+                            <input type="text" class="cajitaR" readonly placeholder="0" id="resultado">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="resultado2">Lo descontado / aumentado</label>
+                            <input type="text" class="cajitaR" readonly placeholder="0" id="resultado2">
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-        <H3>Otros casos:</H3>
-        <div class="containerO">
-            <div class="calculos">
-                CASO A Si <input type="text" class="cajita" id="totalCasoA" > es el 100% <input type="text" class="cajita" id="cantidadCasoA"> 
-                es el <input type="text" class="cajitaR" value="Resultado" id="porcentajeCasoA">%<input type="button" value="Calcular" id="calcularCasoA">
-            </div>
-            <div class="calculos">
-                CASO B Si <input type="text" class="cajita" id="cantidadCasoB"> es el <input type="text" class="cajita" id="porcentajeCasoB">%
-                 el 100% es <input type="text" class="cajitaR" value="Resultado" id="totalCasoB"> <input type="button" value="Calcular" id="calcularCasoB">
-            </div>
-        </div>
         </section>
 
-    <script src="porcentaje.js"></script>
+        <!-- OTROS CASOS -->
+        <section class="card other-card">
+            <div class="panel-header">
+                <span class="section-indicator" aria-hidden="true"></span>
+                <h2>Otros casos</h2>
+            </div>
 
-    <footer class="footer"> footer </footer>
+            <div class="containerO">
+                <div class="calculos">
+                    <span class="case-badge">CASO A</span>
+                    <p class="case-text">
+                        Si <input type="text" class="cajita inline-input" id="totalCasoA" placeholder="Total"> es el 100%,
+                        <input type="text" class="cajita inline-input" id="cantidadCasoA" placeholder="Cantidad"> es el
+                        <input type="text" class="cajitaR inline-result" value="Resultado" id="porcentajeCasoA" readonly> %
+                    </p>
+                    <input type="button" value="Calcular" id="calcularCasoA" class="btn btn-primary btn-sm">
+                </div>
+
+                <div class="calculos">
+                    <span class="case-badge">CASO B</span>
+                    <p class="case-text">
+                        Si <input type="text" class="cajita inline-input" id="cantidadCasoB" placeholder="Cantidad"> es el
+                        <input type="text" class="cajita inline-input" id="porcentajeCasoB" placeholder="%"> %,
+                        el 100% es
+                        <input type="text" class="cajitaR inline-result" value="Resultado" id="totalCasoB" readonly>
+                    </p>
+                    <input type="button" value="Calcular" id="calcularCasoB" class="btn btn-primary btn-sm">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Desarrollado por <strong>Alan Paez</strong> &middot; Calculadora de Porcentajes</p>
+    </footer>
+
+    <script src="porcentaje.js"></script>
 </body>
 
 </html>
